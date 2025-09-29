@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Su Bilinci</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root
+    {
+      --primary:#023e8a;
+      --accent:#0096c7;
+      --bg:#f5faff;
+      --muted:#425466;
+    }
+    
+    *{box-sizing:border-box;
+      margin:0;
+      padding:0}
+    
+    body
+    {
+      font-family:'Inter',sans-serif;
+      background-color:var(--bg);
+      color:var(--primary)
+    }
+
+    a
+    {
+      text-decoration:none;
+      color:inherit
+    }
+
+    nav
+    {
+      position:fixed;
+      left:0;right:0;top:0;
+      transform:translateY(-100%);
+      transition:transform .35s ease, background-color .25s ease, box-shadow .25s ease;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 20px;z-index:1000;background:transparent;
+    }
+
+    nav.show
+    {
+      transform:translateY(0);
+      background:rgba(255,255,255,0.9);
+      box-shadow:0 6px 18px rgba(0,0,0,0.08);
+      backdrop-filter:blur(6px)
+    }
+
+    .brand{display:flex;align-items:center;gap:10px}
+
+    .brand .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    
+    .menu{display:flex;gap:18px;align-items:center}
+    
+    .menu a{font-weight:600;color:var(--primary)}
+   
+    .hamburger{display:none;border:0;background:none;font-size:22px;cursor:pointer}
+
+    .hero
+    {
+      background:url('resimler/ana-resim.jpg') center/cover no-repeat;
+      color:white;
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:0 20px;
+      position: relative;
+    }
+
+    .hero::before
+    {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,64,0.6);
+    }
+
+    .hero h1, .hero p, .hero button 
+    {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1
+    {
+      font-size:3rem;
+      margin-bottom:10px;
+      text-shadow:0 2px 8px rgba(0,0,0,0.5)
+    }
+
+    .hero p
+    {
+      max-width:600px;
+      margin:0 auto;
+      text-shadow:0 2px 6px rgba(0,0,0,0.4)
+    }
+
+    .hero button
+    {
+      padding:12px 24px;
+      background:var(--accent);
+      border:none;
+      border-radius:8px;
+      color:white;
+      font-weight:bold;
+      cursor:pointer;
+      margin-top:15px
+    }
+
+    section
+    {
+      padding:100px 20px;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center
+    }
+
+    .container
+    {
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-top:50px;
+    }
+
+    .card
+    {
+      background:white;
+      border-radius:12px;
+      box-shadow:0 4px 8px rgba(0,0,0,0.1);padding:20px;width:280px;
+      text-align:center
+    }
+
+    footer
+    {
+      background-color:var(--primary);
+      color:white;
+      text-align:center;
+      padding:20px
+    }
+
+    #about 
+    {
+      background: url('resimler/resim-2.jpg') center/cover no-repeat;
+      position: relative;
+      color: rgb(62, 1, 1);
+    }
+
+    #about::before 
+    {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    #about h2,
+    #about .container 
+    {
+      position: relative;
+      z-index: 1;
+    }
+
+    #usage 
+    {
+      background: url('resimler/su-kullanimi-.jpg') center/cover no-repeat;
+      position: relative;
+      color: rgb(62,1,1);
+    }
+
+    #usage::before 
+    {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:0;
+    }
+
+    #usage h2, #usage .container {position:relative; z-index:1;}
+
+    #saving 
+    {
+      background: url('resimler/resim-3.jpg') center/cover no-repeat;
+      position: relative;
+      color: rgb(62,1,1);
+    }
+    #saving::before {content:"";position:absolute;inset:0; z-index:0;}
+    #saving h2, #saving .container {position:relative; z-index:1;}
+
+    #problems 
+    {
+      background: url('resimler/resim-6.jpg') center/cover no-repeat;
+      position: relative;
+      color: rgb(62,1,1);
+    }
+
+    #problems::before {content:"";position:absolute;inset:0; z-index:0;}
+    #problems h2, #problems .container {position:relative; z-index:1;}
+
+    #stats 
+    {
+      background: url('resimler/resim-4.jpg') center/cover no-repeat;
+      position: relative;
+      color: rgb(62,1,1);
+    }
+    
+    #stats::before {content:"";position:absolute;inset:0; z-index:0;}
+
+    #stats h2, #stats .container {position:relative; z-index:1;}
+
+    #takip 
+    {
+      background: url('resimler/su-tuketim.jpg') center/cover no-repeat;
+      position: relative;
+      color: rgb(62,1,1);
+    }
+
+    #takip::before
+    {content:"";position:absolute;inset:0;background:none; z-index:0;}
+
+    #takip h2, #takip .grid {position:relative; z-index:1;}
+
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start;max-width:900px;width:100%}
+
+    canvas{max-width:100%;}
+
+    input[type=text],input[type=number]{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;margin:6px 0}
+
+    button.action{padding:10px 14px;border-radius:8px;border:none;background:var(--accent);color:white;cursor:pointer;font-weight:bold;margin-top:6px}
+
+    #blog 
+    {
+      background: url('resimler/blog.jpg') center/cover no-repeat;
+      position: relative;
+      color: rgb(62,1,1);
+    }
+
+    #blog::before {content:"";position:absolute;inset:0; z-index:0;}
+    #blog h2, #blog .container {position:relative; z-index:1;}
+
+    #contact 
+    {
+      background: url('resimler/iletisim.jpg') center/cover no-repeat;
+      position: relative;
+      color: rgb(62,1,1);
+    }
+
+    #contact::before {content:"";position:absolute;inset:0; z-index:0;}
+
+    #contact h2, #contact form {position:relative; z-index:1;}
+
+    #contact form 
+    {
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      max-width:400px;
+      width:100%;
+    }
+
+    #contact input, #contact textarea 
+    {
+      padding:12px;
+      border-radius:8px;
+      border:1px solid #ccc;
+      width:100%;
+      font-size:16px;
+      font-family:'Inter',sans-serif;
+    }
+
+    #contact button.submit 
+    {
+      background:var(--accent);
+      color:white;
+      border:none;
+      padding:12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:bold;
+      font-size:16px;
+    }
+
+    @media(max-width:900px){.grid{grid-template-columns:1fr}}
+    @media(max-width:768px)
+    {
+      .menu{display:none}
+      .hamburger{display:block}
+    }
+
+  </style>
+</head>
+<body>
+  <nav id="siteNav">
+    <div class="brand"><div class="logo">💧</div><h1>Su Bilinci</h1></div>
+    <div class="menu" id="menuLinks">
+      <a href="#home">Ana Sayfa</a>
+      <a href="#about">Su Hakkında</a>
+      <a href="#usage">Su Kullanımı</a>
+      <a href="#saving">Tasarruf</a>
+      <a href="#problems">Sorunlar</a>
+      <a href="#stats">İstatistikler</a>
+      <a href="#takip">Günlük Takip</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">İletişim</a>
+    </div>
+    <button class="hamburger" id="hambBtn">☰</button>
+  </nav>
+
+  <section class="hero" id="home">
+    <h1>Her Damla Geleceğimizdir</h1>
+    <p>Su kaynaklarımızı koruyarak sürdürülebilir bir gelecek inşa edelim.</p>
+    <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'});">Daha Fazla Bilgi</button>
+  </section>
+
+  <section id="about">
+    <h2 style="color: white;">Su Hakkında</h2>
+    <div class="container">
+      <div class="card"><h3>Su Döngüsü</h3><p><br>Dünya üzerindeki su, sürekli olarak atmosfer, okyanus, göl ve yeraltı arasında hareket eder. Yağmur ve kar yoluyla yeryüzüne düşer, akarsular ve yer altı suları aracılığıyla tekrar okyanuslara ulaşır. Bu döngü, iklim değişikliği ve insan faaliyetleri nedeniyle giderek daha hassas hale gelmiştir. Su döngüsü, ekosistemlerin ve yaşamın sürdürülebilirliği için kritik öneme sahiptir.</p></div>
+      <div class="card"><h3>Dünya Su Dağılımı</h3><p><br>Dünya üzerindeki suyun %97’si tuzlu sudur ve içme veya tarımsal kullanım için uygun değildir. Tatlı suyun yaklaşık %68’i buzullarda, %30’u yer altı sularında ve sadece %1’i göl, nehir ve diğer yüzey sularında bulunur. Küresel su kaynakları eşit dağılmamıştır; bazı bölgelerde su kıtlığı ciddi bir sorun haline gelmektedir.</p></div>
+      <div class="card"><h3>Su ve İnsan</h3><p><br>Günlük su ihtiyacı, kişi başına ortalama 100–200 litre arasında değişir. Temiz su, sadece içme ve hijyen için değil, tarım, sanayi ve enerji üretimi için de gereklidir. Dünya nüfusunun artışı, kirlilik ve iklim değişikliği, su kaynaklarının sürdürülebilir kullanımını tehdit etmektedir. Her bireyin su tasarrufu bilinci, gelecek için büyük önem taşır.</p></div>
+    </div>
+  </section>
+
+  <section id="usage">
+    <h2 style="color: white;">Su Kullanımı</h2>
+    <div class="container">
+      <div class="card"><h3>Evde</h3><p><br>Evlerde su, genellikle banyo, mutfak, çamaşır ve tuvalet kullanımında tüketilir. Ortalama bir kişi günde 100–150 litre su kullanır. Tasarruflu musluklar, duş başlıkları ve sızıntıların önlenmesi, evde su kullanımını önemli ölçüde azaltabilir.</p></div>
+      <div class="card"><h3>Tarım</h3><p><br>Tarım sektörü, küresel su tüketiminin yaklaşık %70’ini oluşturur. Damla sulama, yağmurlama sistemleri ve modern sulama teknikleri, suyu verimli kullanmayı sağlar. Kuraklık ve iklim değişikliği, tarımsal su yönetimini daha kritik hale getirmektedir.</p></div>
+      <div class="card"><h3>Sanayi</h3><p><br>Sanayi tesislerinde su, üretim süreçlerinde hem hammadde hem de soğutma amacıyla kullanılır. Su tüketimi yüksek olan bu sektör, arıtma ve geri kazanım teknolojilerini kullanarak çevresel etkilerini azaltabilir. Sürdürülebilir sanayi, su kaynaklarını korumak için kritik öneme sahiptir.</p></div>
+    </div>
+  </section>
+
+  <section id="saving">
+    <h2 style="color: white;">Su Tasarrufu</h2>
+    <div class="container">
+      <div class="card"><h3>Pratik İpuçları</h3><p><br>Günlük yaşamda basit önlemlerle su tasarrufu sağlanabilir. Duş süresini kısaltmak, muslukları tamir etmek, bulaşıkları ve çamaşırları tam dolu makineyle yıkamak, su israfını önemli ölçüde azaltır. Ayrıca, su sızıntılarını düzenli kontrol etmek büyük fark yaratır.</p></div>
+      <div class="card"><h3>Teknolojik Çözümler</h3><p><br>Modern teknolojiler, su tasarrufunu artırmak için etkili çözümler sunar. Damla sulama sistemleri, sensörlü musluklar, düşük akışlı duş başlıkları ve su geri kazanım sistemleri, hem su tüketimini azaltır hem de çevreye olan etkileri minimize eder. Akıllı ev sistemleri, kullanım alışkanlıklarını takip ederek bilinçli su kullanımı sağlar.</p></div>
+    </div>
+  </section>
+
+  <section id="problems">
+    <h2 style="color: white;">Su Sorunları</h2>
+    <div class="container">
+      <div class="card"><h3>Küresel Su Krizi</h3><p><br>Dünya genelinde milyarlarca insan güvenli ve temiz suya erişimde zorluk çekiyor. İklim değişikliği, nüfus artışı ve hızlı kentleşme, su kaynakları üzerinde büyük baskı yaratıyor. Su kıtlığı çeken bölgelerde tarım, sağlık ve ekonomik faaliyetler ciddi şekilde etkileniyor.</p></div>
+      <div class="card"><h3>Kuraklık & Kirlilik</h3><p><br>Kuraklık, tarımsal üretimi ve ekosistemleri tehdit ederken, su kirliliği de içme ve kullanma suyunu azaltıyor. Plastik atıklar, kimyasal maddeler ve sanayi atıkları suyun doğal döngüsünü bozuyor. Bu durum, hem insan sağlığını hem de biyolojik çeşitliliği olumsuz etkiliyor.</p></div>
+    </div>
+  </section>
+
+  <section id="stats">
+    <h2 style="color: white;">İstatistikler</h2>
+    <div class="container">
+      <div class="card"><h3>Tarımda Su Kullanımı</h3><canvas id="pieChart"></canvas><p>💡 Dünyadaki suyun <strong>%70’i</strong> tarımda kullanılıyor.</p></div>
+      <div class="card"><h3>Evsel Su Kullanımı</h3><canvas id="barChart"></canvas><p>🚿 Türkiye’de kişi başı günlük su kullanımı ortalama <strong>190 litre</strong>.</p></div>
+    </div>
+  </section>
+
+  <section id="takip">
+    <h2 style="color: white;">Günlük Su Tüketimi Takibi<br><br></h2>
+    <div class="grid">
+      <div><canvas id="waterChart"></canvas></div>
+      <aside>
+        <label>Gün</label>
+        <input id="dayInput" placeholder="Örn: Pazartesi" type="text" />
+        <label>Litre</label>
+        <input id="litreInput" placeholder="Örn: 120" type="number" />
+        <button class="action" id="addBtn">Ekle</button>
+        <button class="action" id="resetBtn">Sıfırla</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="blog">
+    <h2>Blog & Haberler</h2>
+    <div class="container">
+      <div class="card"><h3>Su Krizi Artıyor</h3><p><br>Kuraklık ve su kıtlığı, dünya genelinde artan bir tehdit oluşturuyor. Su kaynaklarının bilinçsiz kullanımı ve iklim değişikliği, özellikle suya erişimi sınırlı bölgelerde ciddi sorunlara yol açıyor. Sürdürülebilir su yönetimi ve bilinçli tüketim hayati önem taşıyor.</p></div>
+      <div class="card"><h3>Yeni Su Teknolojileri</h3><p><br>Su arıtma ve tatlı su üretimi alanında yenilikçi teknolojiler hızla gelişiyor. Deniz suyundan içme suyu üretimi, yağmur suyunun toplanması ve akıllı sulama sistemleri, su kaynaklarını korumak ve verimli kullanmak için uygulanıyor.</p></div>
+      <div class="card"><h3>Etkinlikler</h3><p><br>Yerel ve küresel ölçekte düzenlenen etkinlikler, su tasarrufu ve çevre bilincini artırmayı amaçlıyor. Atölyeler, seminerler ve topluluk projeleri aracılığıyla bireyler ve kurumlar sürdürülebilir su kullanımına katkıda bulunuyor.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>İletişim</h2>
+    <form>
+      <input type="text" placeholder="Adınız" required>
+      <input type="email" placeholder="E-posta" required>
+      <textarea rows="4" placeholder="Mesajınız" required></textarea>
+      <button type="submit" class="submit">Gönder</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Su Bilinci | Hazırlayan: Dilara BOZBULUT & Hümeyra SAYİM </p>
+  </footer>
+
+  <script>
+    const nav=document.getElementById('siteNav');
+    window.addEventListener('scroll',()=>{window.scrollY>40?nav.classList.add('show'):nav.classList.remove('show')})
+    const hamb=document.getElementById('hambBtn');
+    const menu=document.getElementById('menuLinks');
+    hamb.addEventListener('click',()=>{menu.style.display=menu.style.display==='flex'?'none':'flex';menu.style.flexDirection='column';menu.style.background='rgba(255,255,255,0.95)';menu.style.position='absolute';menu.style.right='20px';menu.style.top='60px';menu.style.padding='12px';menu.style.borderRadius='10px';menu.style.boxShadow='0 6px 18px rgba(0,0,0,0.06)'})
+
+    const pieCtx=document.getElementById('pieChart').getContext('2d');
+    new Chart(pieCtx,{type:'doughnut',data:{labels:['Tarım','Sanayi','Evsel'],datasets:[{data:[70,20,10],backgroundColor:['#0077b6','#90e0ef','#caf0f8']}]},options:{animation:{animateScale:true}}})
+    const barCtx=document.getElementById('barChart').getContext('2d');
+    new Chart(barCtx,{type:'bar',data:{labels:['Türkiye','Dünya Ort.','Avrupa Ort.'],datasets:[{label:'Günlük Litre',data:[190,150,130],backgroundColor:'#0096c7'}]},options:{animation:{duration:2000}}})
+
+    const ctx=document.getElementById('waterChart').getContext('2d');
+    const chartData={labels:['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],datasets:[{label:'Günlük Su (L)',data:[100,120,110,95,130,115,105],fill:true,tension:0.3,borderWidth:2}]}
+    const waterChart=new Chart(ctx,{type:'line',data:chartData,options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}})
+    const addBtn=document.getElementById('addBtn');
+    const resetBtn=document.getElementById('resetBtn');
+    const dayInput=document.getElementById('dayInput');
+    const litreInput=document.getElementById('litreInput');
+    addBtn.addEventListener('click',()=>{
+      const day=dayInput.value.trim()||('G'+(chartData.labels.length+1));
+      const litre=parseFloat(litreInput.value);
+      if(isNaN(litre)||litre<0){alert('Lütfen geçerli bir litre değeri girin.');return}
+      chartData.labels.push(day);
+      chartData.datasets[0].data.push(litre);
+      waterChart.update();
+      dayInput.value='';
+      litreInput.value='';
+    })
+    resetBtn.addEventListener('click',()=>{
+      if(!confirm('Grafiği sıfırlamak istiyor musunuz?'))return;
+      chartData.labels=[];
+      chartData.datasets[0].data=[];
+      waterChart.update()
+    })
+  </script>
+</body>
+</html>
